@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="松原優輝のゲームプログラマー向けポートフォリオ">
+    <title>松原 優輝 | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>YUKI MATSUBARA</h1>
+        <nav>
+            <a href="#top">TOP</a>
+            <a href="#works">WORKS</a>
+            <a href="#development">DEVELOPMENT</a>
+            <a href="#download">DOWNLOAD</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="top">
+            <p class="top-label">GAME PROGRAMMER PORTFOLIO</p>
+
+            <h2>松原 優輝</h2>
+
+            <div class="top-profile">
+                <p>ゲームプログラマー志望</p>
+                <p>京都デザイン＆テクノロジー専門学校</p>
+            </div>
+
+            <div class="top-introduction">
+                <p>
+                    ゲームの仕様や仕組みを考え、アイデアを実際に動作するシステムとして形にすることを大切にしています。
+                </p>
+                <p>
+                    現在は、オリジナルゲーム「SUBLIMINAL」を個人制作し、ゲームの企画・設計からプログラミングまで取り組んでいます。
+                </p>
+            </div>
+
+            <a href="#works" class="works-button">作品を見る →</a>
+        </section>
+
+        <section id="works">
+            <h2>WORKS</h2>
+
+            <h3>SUBLIMINAL</h3>
+            <p>マルチエンディング型ノベルゲーム</p>
+
+            <img
+                src="images/title.webp"
+                alt="SUBLIMINALのタイトル画面"
+                class="work-main-image"
+            >
+
+            <div class="work-info">
+                <p>ゲームエンジン：Unity</p>
+                <p>使用言語：C#</p>
+                <p>制作形態：個人制作</p>
+                <p>担当：企画・設計・プログラミング</p>
+                <p>開発状況：制作中</p>
+            </div>
+
+            <h4>作品概要</h4>
+
+            <p>
+                1895年のニューヨークを舞台にした、
+                ミステリーサスペンスノベルゲーム。
+            </p>
+
+            <p>
+                プレイヤーの選択によって物語が分岐し、
+                さまざまな結末へと展開していきます。
+            </p>
+
+            <figure class="work-image">
+                <img
+                    src="images/story.webp"
+                    alt="SUBLIMINALのオープニング画面"
+                >
+                <figcaption>オープニング画面（開発中）</figcaption>
+            </figure>
+
+        </section>
+
+        <section id="development">
+            <h2>DEVELOPMENT</h2>
+
+            <p>
+                SUBLIMINALの開発で実装したゲームシステムや、
+                プログラムの設計、開発時に工夫した点を紹介します。
+            </p>
+
+            <!-- 01 シナリオ分岐システム -->
+
+            <div class="development-item">
+                <h3>01. シナリオ分岐システム</h3>
+
+                <img
+                    src="images/choice.webp"
+                    alt="選択肢画面"
+                >
+
+                <h4>機能概要</h4>
+
+                <p>
+                    プレイヤーの選択によって物語の展開や結末が変化するシステムです。
+                    シナリオを複数のノードに分割し、それぞれを接続することで物語を進行させています。
+                </p>
+
+                <h4>実装方法</h4>
+
+                <p>
+                    UnityのScriptableObjectを使用してシナリオデータを管理しています。
+                    各ノードには固有のID、文章、選択肢、遷移先などの情報を設定しています。
+                </p>
+
+                <p>
+                    ScenarioDatabaseでノードを管理し、
+                    ScenarioManagerが指定されたIDのノードを取得することで、
+                    シナリオの進行や分岐を制御しています。
+                </p>
+
+                <h4>システム構成図</h4>
+
+                <figure class="system-diagram">
+
+                    <div class="diagram-label">
+                        SYSTEM ARCHITECTURE
+                    </div>
+
+                    <div class="diagram-root">
+
+                        <div class="diagram-box diagram-primary">
+                            <span class="diagram-type">CONTROLLER</span>
+                            <strong>ScenarioManager</strong>
+                            <span>ゲーム進行制御</span>
+                        </div>
+
+                    </div>
+
+                    <div class="diagram-connector"></div>
+
+                    <div class="diagram-branches">
+
+                        <div class="diagram-branch">
+
+                            <div class="diagram-box">
+                                <span class="diagram-type">DATABASE</span>
+                                <strong>ScenarioDatabase</strong>
+                                <span>ノード管理・検索</span>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box diagram-secondary">
+                                <span class="diagram-type">DATA</span>
+                                <strong>ScenarioNode</strong>
+                                <span>シナリオデータ</span>
+                                <small>文章・選択肢・遷移先ID</small>
+                            </div>
+
+                        </div>
+
+                        <div class="diagram-branch">
+
+                            <div class="diagram-box">
+                                <span class="diagram-type">MANAGER</span>
+                                <strong>FlagManager</strong>
+                                <span>フラグ管理・条件判定</span>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box diagram-secondary">
+                                <span class="diagram-type">STORAGE</span>
+                                <strong>PlayerPrefs</strong>
+                                <span>エンディング記録</span>
+                            </div>
+
+                        </div>
+
+                        <div class="diagram-branch">
+
+                            <div class="diagram-box">
+                                <span class="diagram-type">INTERFACE</span>
+                                <strong>Game UI</strong>
+                                <span>文章・選択肢の表示</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <figcaption>
+                        シナリオ進行に関わる主要クラスとデータの関係
+                    </figcaption>
+
+                </figure>
+
+                <h4>プログラム構成</h4>
+
+                <ul>
+                    <li>ScenarioNode：シナリオデータの保持</li>
+                    <li>ScenarioDatabase：ノードの管理・検索</li>
+                    <li>ScenarioManager：文章表示・選択肢・ゲーム進行の制御</li>
+                    <li>FlagManager：フラグの管理</li>
+                </ul>
+
+                <h4>ソースコード（抜粋）</h4>
+                <figure class="code-sample">
+                    <figcaption>ScenarioManager.cs — ノード取得と再訪問時の文章切り替え</figcaption>
+                    <pre tabindex="0"><code>currentNode = database.GetNode(nodeID);
+
+if (currentNode == null)
+{
+    Debug.LogError(&quot;ノードが見つかりません: &quot; + nodeID);
+    return;
+}
+
+bool isFirstVisit = visitedNodes.Add(nodeID);
+
+currentNodeText = currentNode.text;
+
+if (!isFirstVisit &amp;&amp;
+    !string.IsNullOrEmpty(currentNode.revisitText))
+{
+    currentNodeText = currentNode.revisitText;
+}</code></pre>
+                </figure>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    シナリオデータとゲームの進行処理を分離することで、
+                    シナリオを追加・変更する際に進行処理のプログラムを書き換える必要がない構成にしています。
+                </p>
+
+                <p>
+                    また、制作途中で選択肢を3つから4つに拡張するなど、
+                    シナリオの仕様変更に合わせてシステムを改良しています。
+                </p>
+
+            </div>
+
+            <!-- 02 フラグ管理 -->
+
+            <div class="development-item">
+                <h3>02. フラグ管理システム</h3>
+
+                <h4>機能概要</h4>
+
+                <p>
+                    プレイヤーの行動やシナリオの進行状況に応じて、
+                    表示される選択肢を変化させるシステムです。
+                </p>
+
+                <h4>実装方法</h4>
+
+                <p>
+                    特定のノードに到達した際にフラグを設定し、
+                    選択肢を表示する際に必要なフラグが取得されているかを判定しています。
+                </p>
+
+                <p>
+                    一つの選択肢に複数の必須フラグを設定することができ、
+                    すべての条件を満たした場合にのみ表示される仕組みです。
+                </p>
+
+                <p>
+                    フラグの保持と存在判定にはHashSetを使用しています。
+                    また、使用可能なフラグを事前に登録し、
+                    未登録のフラグが使用された場合にはエラーを出力する仕組みを実装しています。
+                </p>
+
+                <h4>フラグ管理の構成図</h4>
+
+                <figure class="system-diagram">
+
+                    <div class="diagram-label">
+                        FLAG MANAGEMENT
+                    </div>
+
+                    <div class="diagram-root">
+
+                        <div class="diagram-box diagram-primary">
+                            <span class="diagram-type">MANAGER</span>
+                            <strong>FlagManager</strong>
+                            <span>HashSetによるフラグ管理</span>
+                        </div>
+
+                    </div>
+
+                    <div class="diagram-connector"></div>
+
+                    <div class="diagram-branches diagram-two-columns">
+
+                        <div class="diagram-branch">
+
+                            <div class="diagram-box">
+                                <span class="diagram-type">PROGRESS</span>
+                                <strong>進行状況フラグ</strong>
+                                <span>行動・情報取得状況</span>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box diagram-secondary">
+                                <span class="diagram-type">SAVE</span>
+                                <strong>SaveData</strong>
+                                <span>セーブデータごとに管理</span>
+                                <small>ロード時に復元</small>
+                            </div>
+
+                        </div>
+
+                        <div class="diagram-branch">
+
+                            <div class="diagram-box">
+                                <span class="diagram-type">ENDING</span>
+                                <strong>エンディングフラグ</strong>
+                                <span>エンディング到達状況</span>
+                            </div>
+
+                            <div class="diagram-arrow">↓</div>
+
+                            <div class="diagram-box diagram-secondary">
+                                <span class="diagram-type">PERSISTENT</span>
+                                <strong>PlayerPrefs</strong>
+                                <span>セーブデータとは独立して管理</span>
+                                <small>ロード後も到達記録を保持</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <figcaption>
+                        進行状況とエンディング到達記録を分離したフラグ管理
+                    </figcaption>
+
+                </figure>
+
+                <h4>ソースコード（抜粋）</h4>
+                <figure class="code-sample">
+                    <figcaption>ScenarioManager.cs — 必須フラグによる選択肢の絞り込み</figcaption>
+                    <pre tabindex="0"><code>availableChoices.Clear();
+
+if (currentNode.choices != null)
+{
+    foreach (ScenarioChoice choice in currentNode.choices)
+    {
+        if (choice == null)
+            continue;
+
+        bool conditionsMet = true;
+
+        if (choice.requiredFlags != null)
+        {
+            foreach (string requiredFlag in choice.requiredFlags)
+            {
+                if (!flagManager.HasFlag(requiredFlag))
+                {
+                    conditionsMet = false;
+                    break;
+                }
+            }
+        }
+
+        if (conditionsMet)
+            availableChoices.Add(choice);
+    }
+}</code></pre>
+                </figure>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    選択肢ごとに表示条件を設定できるようにすることで、
+                    プレイヤーの過去の行動が、その後の物語に影響する構成にしています。
+                </p>
+
+                <p>
+                    また、訪問済みのノードをHashSetで管理し、
+                    同じノードを再訪問した際に文章を変化させる機能も実装しています。
+                </p>
+
+                <p>
+                    複数のエンディングを探索するゲーム性に合わせて、
+                    進行状況フラグとエンディングフラグを分けて管理しています。
+                </p>
+
+                <p>
+                    過去のセーブデータをロードした場合でも、
+                    すでに到達したエンディングの記録が失われないようにしています。
+                </p>
+
+            </div>
+
+            <!-- 03 文章表示システム -->
+
+            <div class="development-item">
+                <h3>03. 文章表示システム</h3>
+
+                <h4>機能概要</h4>
+
+                <p>
+                    ノベルゲームの中心となる文章表示を制御するシステムです。
+                    文字送り、文章の分割、自動改ページなどを実装しています。
+                </p>
+
+                <h4>実装方法</h4>
+
+                <ul>
+                    <li>Coroutineによる一文字ずつの文章表示</li>
+                    <li>句点や疑問符などを利用した文章の分割</li>
+                    <li>Stackを使用した会話文の括弧の判定</li>
+                    <li>TextMeshProによる表示範囲の判定</li>
+                    <li>表示範囲に応じた自動改ページ</li>
+                    <li>文字送り速度の変更</li>
+                </ul>
+
+                <h4>ソースコード（抜粋）</h4>
+                <figure class="code-sample">
+                    <figcaption>ScenarioManager.cs — 括弧の入れ子を考慮した文章分割</figcaption>
+                    <pre tabindex="0"><code>private List&lt;string&gt; SplitIntoSentences(string text)
+{
+    List&lt;string&gt; result = new List&lt;string&gt;();
+
+    if (string.IsNullOrEmpty(text))
+        return result;
+
+    string current = &quot;&quot;;
+
+    Stack&lt;char&gt; quoteStack = new Stack&lt;char&gt;();
+
+    foreach (char character in text)
+    {
+        current += character;
+
+        if (character == &#x27;「&#x27; || character == &#x27;『&#x27;)
+        {
+            quoteStack.Push(character);
+            continue;
+        }
+
+        if (character == &#x27;」&#x27; || character == &#x27;』&#x27;)
+        {
+            if (quoteStack.Count &gt; 0)
+            {
+                char openingQuote = quoteStack.Peek();
+
+                if ((openingQuote == &#x27;「&#x27; &amp;&amp; character == &#x27;」&#x27;) ||
+                    (openingQuote == &#x27;『&#x27; &amp;&amp; character == &#x27;』&#x27;))
+                {
+                    quoteStack.Pop();
+                }
+            }
+
+            if (quoteStack.Count == 0)
+            {
+                result.Add(current.Trim());
+                current = &quot;&quot;;
+            }
+
+            continue;
+        }
+
+        if (quoteStack.Count == 0 &amp;&amp;
+            (character == &#x27;。&#x27; ||
+             character == &#x27;！&#x27; ||
+             character == &#x27;？&#x27; ||
+             character == &#x27;!&#x27; ||
+             character == &#x27;?&#x27;))
+        {
+            result.Add(current.Trim());
+            current = &quot;&quot;;
+        }
+    }
+
+    if (!string.IsNullOrWhiteSpace(current))
+    {
+        result.Add(current.Trim());
+    }
+
+    return result;
+}</code></pre>
+                </figure>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    句点などの記号だけで文章を分割すると、
+                    会話文が途中で分割される場合があります。
+                    そのため、Stackを使用して括弧の開閉を管理し、
+                    会話文のまとまりを維持する処理を実装しています。
+                </p>
+
+                <p>
+                    また、文章が画面内に収まらない場合には、
+                    次のページへ進む処理を行うことで、
+                    文章量に応じた表示ができるようにしています。
+                </p>
+
+            </div>
+
+            <!-- 04 セーブ・ロード機能 -->
+
+            <div class="development-item">
+                <h3>04. セーブ・ロード機能</h3>
+
+                <img
+                    src="images/save.webp"
+                    alt="10個のセーブスロット"
+                >
+
+                <h4>機能概要</h4>
+
+                <p>
+                    ゲームの進行状況を保存し、
+                    保存した時点からプレイを再開できる機能です。
+                </p>
+
+                <p>
+                    複数のルートを探索するゲーム性に合わせて、
+                    10個のセーブスロットを用意しています。
+                </p>
+
+                <h4>保存する主な情報</h4>
+
+                <ul>
+                    <li>現在のシナリオノードID</li>
+                    <li>文章の表示位置</li>
+                    <li>文字送りの進行状況</li>
+                    <li>取得済みの進行フラグ</li>
+                    <li>訪問済みのノード</li>
+                    <li>選択肢の表示状態</li>
+                    <li>改ページやクリック待ちの状態</li>
+                </ul>
+
+                <h4>ソースコード（抜粋）</h4>
+                <figure class="code-sample">
+                    <figcaption>ScenarioManager.cs — セーブデータの生成</figcaption>
+                    <pre tabindex="0"><code>public SaveData CreateSaveData(int slotIndex)
+{
+    if (currentNode == null)
+    {
+        Debug.LogError(&quot;現在のノードが存在しないためセーブできません。&quot;);
+        return null;
+    }
+
+    SaveData data = new SaveData();
+
+    data.slotIndex = slotIndex;
+    data.currentNodeID = currentNode.nodeID;
+
+    data.currentSentenceIndex = currentSentenceIndex;
+    data.currentCharacterIndex = currentCharacterIndex;
+
+    data.currentPageText = currentPageText;
+    data.currentSentence = currentSentence;
+    data.nodeText = currentNodeText;
+
+    data.displayedText = scenarioText.text;
+
+    data.isTyping = isTyping;
+    data.waitingForClick = waitingForClick;
+    data.waitingForNextPage = waitingForNextPage;
+
+    data.choicesVisible = choicePanel.activeSelf;
+
+    data.activeFlags = flagManager.GetProgressFlagsForSave();
+
+    data.visitedNodes = new List&lt;string&gt;(visitedNodes);
+
+    return data;
+}</code></pre>
+                </figure>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    現在のシナリオだけでなく、
+                    文章の表示位置や選択肢の表示状態なども保存することで、
+                    セーブ時のゲーム進行状態を復元できるようにしています。
+                </p>
+
+                <p>
+                    文字送りの途中で保存した場合にも、
+                    残りの文字の表示処理を再開する仕組みを実装しています。
+                </p>
+
+            </div>
+
+            <!-- 05 メモ機能 -->
+
+            <div class="development-item">
+                <h3>05. メモ機能</h3>
+
+                <img
+                    src="images/memo.webp"
+                    alt="ゲーム内のメモ機能"
+                >
+
+                <h4>機能概要</h4>
+
+                <p>
+                    プレイヤーがゲーム内で得た情報や、
+                    気になった出来事を自由に記録できる機能です。
+                </p>
+
+                <h4>導入した理由</h4>
+
+                <p>
+                    SUBLIMINALでは、複数のルートを探索しながら
+                    情報を集めることを重視しています。
+                </p>
+
+                <p>
+                    プレイヤー自身が情報を整理し、
+                    その後の選択や推理に活用できるようにするため、
+                    ゲーム内にメモ機能を導入しています。
+                </p>
+
+            </div>
+
+            <!-- 06 エンディング管理 -->
+
+            <div class="development-item">
+                <h3>06. エンディング管理</h3>
+
+                <h4>機能概要</h4>
+
+                <p>
+                    プレイヤーが到達したエンディングを記録し、
+                    複数の結末を管理するシステムです。
+                </p>
+
+                <h4>実装方法</h4>
+
+                <p>
+                    シナリオノードにエンディングの判定と
+                    対応するエンディングフラグを設定しています。
+                </p>
+
+                <p>
+                    エンディングノードに到達すると対応するフラグを設定し、
+                    文章の表示終了後にエンドクレジットへ遷移する仕組みです。
+                </p>
+
+                <p>
+                    エンディングの到達記録はPlayerPrefsを使用して保存し、
+                    ゲーム起動時に読み込むことで、終了後も記録を保持しています。
+                </p>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    通常のシナリオノードと同じデータ構造で
+                    エンディングを設定できるようにしています。
+                </p>
+
+                <p>
+                    エンディング記録を通常の進行状況とは独立させることで、
+                    セーブデータのロードによって到達記録が失われない構成にしています。
+                </p>
+
+                <h4>今後の改善</h4>
+
+                <p>
+                    現在はエンディングフラグの判定対象を個別に指定しています。
+                    今後はエンディングの追加に対応しやすい管理方法への改善を検討しています。
+                </p>
+
+            </div>
+
+            <!-- 07 開発支援機能 -->
+
+            <div class="development-item">
+                <h3>07. 開発支援機能</h3>
+
+                <h4>開発時の課題</h4>
+
+                <p>
+                    シナリオの分岐が増えるにつれて、
+                    ノードの接続先やフラグの設定を管理することが難しくなりました。
+                </p>
+
+                <p>
+                    設定ミスによってシナリオが正常に進行しなくなる可能性があるため、
+                    設定内容を検査する機能を導入しています。
+                </p>
+
+                <h4>主な検査項目</h4>
+
+                <ul>
+                    <li>ノードIDの重複</li>
+                    <li>ノードIDの未設定</li>
+                    <li>選択肢の遷移先の未設定</li>
+                    <li>存在しないノードへの選択肢の接続</li>
+                    <li>未登録のフラグ</li>
+                    <li>通常進行時の遷移先IDの未設定</li>
+                    <li>選択肢の文章の未設定</li>
+                </ul>
+
+                <h4>実装方法</h4>
+
+                <p>
+                    UnityのContextMenuを使用し、
+                    Inspectorから設定内容の検査を実行できるようにしています。
+                </p>
+
+                <p>
+                    ScenarioNodeでは個々のノードの基本設定を検査し、
+                    ScenarioDatabaseでは登録されたノード間の接続や
+                    フラグの設定を検査しています。
+                </p>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    ノードIDの重複や選択肢の接続先の検査にはHashSetを使用しています。
+                    ゲームを実際にプレイする前に設定ミスを発見できるようにすることで、
+                    シナリオ追加時の確認作業を効率化しています。
+                </p>
+
+            </div>
+
+            <!-- 08 操作性への工夫 -->
+
+            <div class="development-item">
+                <h3>08. 操作性への工夫</h3>
+
+                <h4>実装内容</h4>
+
+                <ul>
+                    <li>クリック連打による意図しない文章進行の防止</li>
+                    <li>UI操作時のシナリオ進行の防止</li>
+                    <li>選択肢表示直後の誤操作防止</li>
+                    <li>ロード直後の誤クリック防止</li>
+                    <li>クリック待ちアイコンのアニメーション</li>
+                    <li>選択肢のフェードイン演出</li>
+                </ul>
+
+                <h4>工夫した点</h4>
+
+                <p>
+                    文章を読み進める際のクリック操作と、
+                    メニューなどのUI操作を区別することで、
+                    意図しないシナリオ進行を防いでいます。
+                </p>
+
+                <p>
+                    また、クリックの受付間隔や選択肢の操作可能になる
+                    タイミングを制御することで、連続入力による誤操作を防いでいます。
+                </p>
+
+            </div>
+
+            <!-- 09 テストプレイ・改善 -->
+
+            <div class="development-item">
+                <h3>09. テストプレイ・改善</h3>
+
+                <h4>テストプレイの実施</h4>
+
+                <p>
+                    開発途中のゲームを2名に配布し、第三者によるテストプレイを実施しました。
+                    プレイ時間はそれぞれ数分程度と約2〜3時間で、
+                    実際のプレイを通じてフィードバックを収集しました。
+                </p>
+
+                <h4>テストプレイで得られた成果</h4>
+
+                <p>
+                    テストプレイヤーの一人がメモ機能を積極的に活用しており、
+                    プレイヤー自身が情報を記録するという想定した使い方を確認できました。
+                </p>
+
+                <h4>現在の課題・今後の改善</h4>
+
+                <ul>
+                    <li>会話ログの仕様・動作の改善</li>
+                    <li>メモ機能の仕様・動作の改善</li>
+                    <li>エンディング到達状況の確認機能の整備</li>
+                    <li>ゲーム全体の動作検証</li>
+                </ul>
+
+                <h4>開発方針</h4>
+
+                <p>
+                    自身での動作確認だけでなく、第三者によるテストプレイを通じて
+                    問題点を発見し、ゲームの品質や操作性の向上につなげていきます。
+                </p>
+
+            </div>
+
+            <!-- 開発環境・制作体制 -->
+
+            <div class="development-item">
+                <h3>開発環境・制作体制</h3>
+
+                <ul>
+                    <li>ゲームエンジン：Unity</li>
+                    <li>プログラミング言語：C#</li>
+                    <li>バージョン管理：Git / GitHub</li>
+                    <li>制作形態：個人制作</li>
+                </ul>
+
+                <h4>AIの活用について</h4>
+
+                <p>
+                    ゲームの企画、仕様決定、システム設計は自身で行い、
+                    コードの作成や実装方法の提案にはChatGPTを活用しています。
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DOWNLOAD -->
+
+        <section id="download">
+            <h2>DOWNLOAD</h2>
+
+            <p>
+                SUBLIMINALのゲーム本体およびソースコードの提供状況です。
+            </p>
+
+            <div class="download-item">
+                <h3>ゲーム本体</h3>
+
+                <p>SUBLIMINAL v0.1.0（開発版） / Windows版 / 約101MB</p>
+
+                <p>ZIPファイルを展開し、フォルダ内の outsider.exe を起動してください。</p>
+                <p>開発途中のため、一部の機能は未実装です。また、画面解像度によって背景の表示が崩れる場合があります。</p>
+
+                <a href="https://github.com/24a31a0062-matubara/outsider/releases/download/v0.1.0/SUBLIMINAL.zip" class="download-button">ゲームをダウンロード（Windows版）</a>
+                <p><a href="https://github.com/24a31a0062-matubara/outsider/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">リリース情報・プレイ方法を見る</a></p>
+            </div>
+
+            <div class="download-item">
+                <h3>ソースコード</h3>
+
+                <p>
+                    SUBLIMINALのプロジェクトおよびソースコードは、
+                    GitHubリポジトリから確認できます。
+                </p>
+
+                <a
+                    href="https://github.com/24a31a0062-matubara/outsider"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="download-button"
+                >
+                    GitHubでソースコードを見る ↗
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Yuki Matsubara</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

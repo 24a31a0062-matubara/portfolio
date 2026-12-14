@@ -1,0 +1,735 @@
+/* ========================================
+   基本設定
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #ffffff;
+    color: #222222;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    transition: 0.25s;
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dddddd;
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #222222;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    opacity: 0.5;
+}
+
+
+/* ========================================
+   共通セクション
+======================================== */
+
+section {
+    padding: 100px max(8%, calc((100% - 1100px) / 2));
+    border-bottom: 1px solid #eeeeee;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    font-size: 34px;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+}
+
+section h3 {
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+section h4 {
+    font-size: 16px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+section p {
+    margin-bottom: 15px;
+}
+
+section ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+section li {
+    margin-bottom: 7px;
+}
+
+
+/* ========================================
+   TOP
+======================================== */
+
+#top {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.top-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #777777;
+}
+
+#top h2 {
+    font-size: 64px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#top p {
+    color: #666666;
+}
+
+.top-profile {
+    margin-bottom: 35px;
+}
+
+.top-profile p {
+    margin-bottom: 3px;
+}
+
+.top-introduction {
+    max-width: 700px;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.top-introduction p {
+    margin-bottom: 15px;
+}
+
+.works-button {
+    display: inline-block;
+    padding: 13px 30px;
+    border: 1px solid #222222;
+    color: #222222;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.works-button:hover {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+
+/* ========================================
+   WORKS
+======================================== */
+
+#works h3 {
+    font-size: 36px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+#works p {
+    color: #555555;
+}
+
+.work-main-image {
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.work-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 30px;
+    background-color: #f7f7f7;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+    padding: 25px 30px;
+    margin-bottom: 35px;
+}
+
+.work-info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+#works h4 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.work-image {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.work-image img {
+    width: 100%;
+    max-width: 850px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.work-image figcaption {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 10px;
+}
+
+
+/* ========================================
+   DEVELOPMENT
+======================================== */
+
+#development {
+    background-color: #f8f8f8;
+}
+
+#development > p {
+    color: #666666;
+    margin-bottom: 40px;
+}
+
+.development-item {
+    background-color: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 40px;
+    margin-bottom: 35px;
+}
+
+.development-item:last-child {
+    margin-bottom: 0;
+}
+
+.development-item h3 {
+    font-size: 23px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.development-item h4 {
+    font-size: 16px;
+    border-left: 3px solid #333333;
+    padding-left: 12px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.development-item p {
+    color: #555555;
+    margin-bottom: 15px;
+}
+
+.development-item ul {
+    color: #555555;
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.development-item li {
+    margin-bottom: 8px;
+}
+
+.development-item img {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto 30px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+
+/* ========================================
+   システム構成図
+======================================== */
+
+.system-diagram {
+    margin: 25px 0 35px;
+    padding: 30px 20px;
+    background-color: #f7f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.diagram-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #777777;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.diagram-root {
+    display: flex;
+    justify-content: center;
+}
+
+.diagram-root .diagram-box {
+    width: 300px;
+    max-width: 100%;
+}
+
+.diagram-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 120px;
+    padding: 18px 10px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.diagram-box strong {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.diagram-box span {
+    font-size: 12px;
+}
+
+.diagram-box small {
+    font-size: 11px;
+    color: #777777;
+}
+
+.diagram-box .diagram-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777777;
+}
+
+.diagram-primary {
+    background-color: #222222;
+    color: #ffffff;
+    border-color: #222222;
+}
+
+.diagram-primary .diagram-type {
+    color: #bbbbbb;
+}
+
+.diagram-primary strong {
+    font-size: 18px;
+}
+
+.diagram-secondary {
+    background-color: #eeeeee;
+    border-color: #d5d5d5;
+}
+
+.diagram-connector {
+    width: 1px;
+    height: 30px;
+    background-color: #999999;
+    margin: 0 auto;
+}
+
+.diagram-branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.diagram-two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.diagram-branch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+}
+
+/* 横方向の接続線 */
+
+.diagram-branch::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -10px;
+    right: -10px;
+    height: 1px;
+    background-color: #999999;
+}
+
+.diagram-branch:first-child::before {
+    left: 50%;
+}
+
+.diagram-branch:last-child::before {
+    right: 50%;
+}
+
+/* 各ボックスへの接続線 */
+
+.diagram-branch::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 30px;
+    background-color: #999999;
+}
+
+.diagram-arrow {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777777;
+    font-size: 23px;
+}
+
+.system-diagram figcaption {
+    text-align: center;
+    font-size: 12px;
+    color: #777777;
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   DOWNLOAD
+======================================== */
+
+#download > p {
+    color: #666666;
+    margin-bottom: 35px;
+}
+
+.download-item {
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.download-item h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.download-item p {
+    color: #666666;
+}
+
+.download-status {
+    display: inline-block;
+    background-color: #eeeeee;
+    color: #777777;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.download-button {
+    display: inline-block;
+    background-color: #222222;
+    color: #ffffff;
+    border: 1px solid #222222;
+    border-radius: 4px;
+    padding: 13px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.download-button:hover {
+    background-color: #ffffff;
+    color: #222222;
+}
+
+
+/* ========================================
+   フッター
+======================================== */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #888888;
+    background-color: #ffffff;
+}
+
+
+/* ========================================
+   キーボード操作
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #555555;
+    outline-offset: 5px;
+}
+
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 5%;
+    }
+
+    header h1 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 65px 6%;
+        scroll-margin-top: 115px;
+    }
+
+    section h2 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    #top {
+        min-height: 550px;
+    }
+
+    #top h2 {
+        font-size: 42px;
+        letter-spacing: 5px;
+    }
+
+    .top-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .top-introduction {
+        font-size: 14px;
+    }
+
+    #works h3 {
+        font-size: 28px;
+    }
+
+    .work-info {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .development-item {
+        padding: 22px;
+        margin-bottom: 25px;
+    }
+
+    .development-item h3 {
+        font-size: 19px;
+    }
+
+    .development-item h4 {
+        font-size: 15px;
+    }
+
+    .development-item img {
+        margin: 15px auto 20px;
+    }
+
+    /* 構成図のスマートフォン表示 */
+
+    .system-diagram {
+        padding: 20px 12px;
+    }
+
+    .diagram-branches,
+    .diagram-two-columns {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .diagram-branch {
+        padding-top: 0;
+    }
+
+    .diagram-branch::before,
+    .diagram-branch::after {
+        display: none;
+    }
+
+    .diagram-connector {
+        height: 25px;
+    }
+
+    .diagram-box {
+        min-height: 100px;
+    }
+
+    .diagram-box strong {
+        font-size: 14px;
+    }
+
+    .diagram-primary strong {
+        font-size: 16px;
+    }
+
+    .diagram-arrow {
+        height: 30px;
+    }
+
+    .diagram-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .system-diagram figcaption {
+        font-size: 11px;
+    }
+
+    .download-item {
+        padding: 22px;
+    }
+
+    .download-button {
+        font-size: 13px;
+        padding: 12px 18px;
+    }
+
+}
+
+
+/* ========================================
+   アニメーション軽減設定への対応
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    a {
+        transition: none;
+    }
+
+}
+
+/* ソースコード表示 */
+.code-sample {
+    margin: 20px 0 30px;
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #202124;
+    color: #f1f1f1;
+}
+.code-sample figcaption {
+    padding: 12px 18px;
+    background: #303236;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.code-sample pre {
+    padding: 20px;
+    overflow: auto;
+    max-height: 440px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    tab-size: 4;
+}
+.code-sample code { font: inherit; }
+.code-sample pre:focus-visible { outline: 2px solid #aaaaaa; outline-offset: -3px; }
+@media (max-width: 700px) {
+    .code-sample pre { padding: 12px; font-size: 12px; }
+}
