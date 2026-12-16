@@ -60,6 +60,8 @@
                 <p>使用言語：C#</p>
                 <p>制作形態：個人制作</p>
                 <p>担当：企画・設計・プログラミング</p>
+                <p>開発期間：2026年8月末（原案・企画開始）〜現在</p>
+                <p>想定プレイ時間：初回約2時間</p>
                 <p>開発状況：制作中</p>
             </div>
 
@@ -74,6 +76,19 @@
                 プレイヤーの選択によって物語が分岐し、
                 さまざまな結末へと展開していきます。
             </p>
+
+            <h4>特にアピールしたい技術</h4>
+
+            <ul>
+                <li><strong>拡張性を考慮したシナリオ分岐システム</strong><br>
+                    シナリオデータと進行処理を分離し、プログラムを書き換えずにシナリオを追加・変更できる構成にしました。</li>
+                <li><strong>文字送り途中の状態まで復元するセーブ・ロード機能</strong><br>
+                    シナリオの進行位置だけでなく、文字送りや選択肢の表示状態も保存し、保存時点の状態から再開できるようにしました。</li>
+                <li><strong>シナリオの設定ミスを検出する開発支援機能</strong><br>
+                    ノードIDの重複や存在しない遷移先、未登録のフラグなどをプレイ前に検査できる仕組みを導入しました。</li>
+            </ul>
+
+            <p><a href="#development">実装方法・設計・ソースコードの詳細を見る →</a></p>
 
             <figure class="work-image">
                 <img
@@ -814,6 +829,9 @@ if (currentNode.choices != null)
                 <p>
                     ゲームの企画、仕様決定、システム設計は自身で行い、
                     コードの作成や実装方法の提案にはChatGPTを活用しています。
+                    提案されたコードは処理内容を確認し、理解したうえで動作検証や修正を行っています。
+                    シナリオの文章・内容は自身で制作し、時代考証の相談にもAIを活用しています。
+                    画像生成AIはタイトル画面の背景画像に使用しています。
                 </p>
 
             </div>
@@ -832,13 +850,19 @@ if (currentNode.choices != null)
             <div class="download-item">
                 <h3>ゲーム本体</h3>
 
-                <p>SUBLIMINAL v0.1.0（開発版） / Windows版 / 約101MB</p>
+                <p>SUBLIMINAL（開発版） / Windows版 / 初回プレイ約2時間</p>
 
-                <p>ZIPファイルを展開し、フォルダ内の outsider.exe を起動してください。</p>
+                <h4>起動方法</h4>
+                <ol>
+                    <li>下のリンクからGoogleドライブの共有フォルダを開いてください。</li>
+                    <li>フォルダ内のファイルとサブフォルダをすべてダウンロードし、元のフォルダ構成を維持してください。Googleドライブが自動で圧縮した場合は展開してください。</li>
+                    <li>フォルダ内の outsider.exe を起動してください。</li>
+                </ol>
+                <h4>操作方法</h4>
+                <p>マウスクリックで文章を読み進め、表示された選択肢をクリックして物語を進行します。ゲーム内のUIからセーブ・ロードやメモ機能を利用できます。</p>
                 <p>開発途中のため、一部の機能は未実装です。また、画面解像度によって背景の表示が崩れる場合があります。</p>
 
-                <a href="https://github.com/24a31a0062-matubara/outsider/releases/download/v0.1.0/SUBLIMINAL.zip" class="download-button">ゲームをダウンロード（Windows版）</a>
-                <p><a href="https://github.com/24a31a0062-matubara/outsider/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">リリース情報・プレイ方法を見る</a></p>
+                <a href="https://drive.google.com/drive/folders/1EdEtFskrRKkCvvw0EQGPTekUz168ilKF?usp=sharing" target="_blank" rel="noopener noreferrer" class="download-button">ゲーム本体の共有フォルダを開く（Windows版） ↗</a>
             </div>
 
             <div class="download-item">
